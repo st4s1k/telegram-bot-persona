@@ -42,7 +42,7 @@ if (arg === "--info") {
   await call("setWebhook", {
     url,
     // Only the update types the engine handles — keeps noise down.
-    allowed_updates: ["message", "edited_message"],
+    allowed_updates: ["message", "edited_message", "callback_query"], // callback_query = taps on the /model card buttons
     ...(secret ? { secret_token: secret } : {}),
   });
   await call("getWebhookInfo");
