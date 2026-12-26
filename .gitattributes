@@ -1,2 +1,2 @@
-tests/*.mjs linguist-detectable=false
-deployment/*.mjs linguist-detectable=false
+*.mjs linguist-detectable=false
+*.js linguist-detectable=false
