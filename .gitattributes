@@ -1,0 +1,2 @@
+tests/*.mjs linguist-detectable=false
+deployment/*.mjs linguist-detectable=false
