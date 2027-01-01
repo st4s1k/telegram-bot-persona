@@ -1,6 +1,3 @@
-// Demo persona tests. They run inside the engine tree (staged next to the engine's tests by the dev or
-// CI) and reach the engine internals through the harness, which re-exports the engine barrel. This shows
-// how to test a pack: config defaults, /help + /config rendering, command handlers, persona-state, hooks.
 import * as H from "./harness.mjs";
 const {
   test, describe, assert,
@@ -23,7 +20,6 @@ describe("demo persona · config", () => {
   test("buildConfigHelp renders the persona groups", () => {
     const cfg = getGlobalConfig(makeEnv());
     const out = buildConfigHelp(cfg, {});
-    // Engine group names are locale keys; the persona's are literals. t() resolves both.
     for (const g of Object.keys(CONFIG_GROUPS)) assert.ok(out.includes(t("ru", g)), g);
   });
 });
@@ -45,18 +41,17 @@ describe("demo persona · commands", () => {
   });
 
   test("/dice with min==max is deterministic", async () => {
-    // Displayed strings are localized (i18n/<lang>.json); pin BOT_LANG to assert exact wording.
     const ctx = makeCtxFor(makeMsg({ text: "/dice 7 7" }), makeEnv({ BOT_LANG: "en" }));
     const out = await COMMANDS.dice(ctx, { argText: "7 7" });
     assert.match(out, /rolls \*\*7\*\*/);
-    assert.match(out, /\(7.7\)/); // (7–7), dash-agnostic
+    assert.match(out, /\(7.7\)/);
   });
 
   test("/energy sets + shows the level via personaState", async () => {
     const ctx = makeCtxFor(makeMsg({ text: "/energy 4" }), makeEnv());
     const set = await COMMANDS.energy(ctx, { argText: "4" });
     assert.ok(set.includes("4/5"));
-    assert.equal(ctx.chatData.personaState.energy, 4); // written into the generic slot
+    assert.equal(ctx.chatData.personaState.energy, 4);
     assert.equal(ctx.chatData._dirty, true);
     const show = await COMMANDS.energy(ctx, { argText: "" });
     assert.ok(show.includes("4/5"));
