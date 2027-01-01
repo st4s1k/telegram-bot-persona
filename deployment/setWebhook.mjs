@@ -1,14 +1,3 @@
-// Register (or delete) the Telegram webhook for your deployed worker. No dependencies — Node 18+ (global fetch).
-//
-// Usage:
-//   TELEGRAM_BOT_TOKEN=123:abc node setWebhook.mjs https://your-bot.your-subdomain.workers.dev
-//   TELEGRAM_BOT_TOKEN=123:abc TELEGRAM_WEBHOOK_SECRET=s3cret node setWebhook.mjs https://.../   # with origin secret
-//   TELEGRAM_BOT_TOKEN=123:abc node setWebhook.mjs --info                                        # show current webhook
-//   TELEGRAM_BOT_TOKEN=123:abc node setWebhook.mjs --delete                                      # remove the webhook
-//
-// If you set TELEGRAM_WEBHOOK_SECRET here, set the SAME value as the worker's TELEGRAM_WEBHOOK_SECRET secret
-// (see .dev.vars.example) — the worker rejects any update whose secret-token header doesn't match.
-
 const token = process.env.TELEGRAM_BOT_TOKEN;
 if (!token) {
   console.error("Set TELEGRAM_BOT_TOKEN in the environment.");
@@ -41,8 +30,7 @@ if (arg === "--info") {
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
   await call("setWebhook", {
     url,
-    // Only the update types the engine handles — keeps noise down.
-    allowed_updates: ["message", "edited_message", "callback_query"], // callback_query = taps on the /model card buttons
+    allowed_updates: ["message", "edited_message", "callback_query"],
     ...(secret ? { secret_token: secret } : {}),
   });
   await call("getWebhookInfo");
